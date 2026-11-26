@@ -6,6 +6,9 @@ To fix warm boot, we need to load the CCP in RAM from file 'cpmboot', at address
 Warm boot calls D303->D3C1 and uses BIOS call E012 - RWTS (read sectors) -> should replace with new routine that reads file 'cpmbios' from the BASIC disk.
 To simplify the warm boot reading of 'cpmboot' file, the constraint is to have the 'cpmboot' file as THE FIRST FILE ON THE DISK.
 
+Some ZX Spectrum games are included as COM files, custom built to launch from CP/M, by switching memory configuration and moving memory blocks from low memory as loaded by CP/M. 
+Some games require the BASIC variables to be in place.
+
 Docs:
 https://www.seasip.info/Cpm/bios.html
 https://www.seasip.info/Cpm/format22.html

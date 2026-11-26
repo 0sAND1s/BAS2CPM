@@ -1,4 +1,4 @@
-	DEVICE ZXSPECTRUM48
+	DEVICE ZXSPECTRUM48	
 	
 	org	$8000 - (MoverEnd - Mover)
 	
@@ -13,9 +13,9 @@ MoverEnd:
 Start:
 	;page CP/M ROM at $E000
 	di
-	ld	sp, $8000
-	ld	a, $0F
-	out	($7E), a
+	ld	sp, $8000	
+	ld	a, HC_CFG_CPM|HC_CFG_PORT_EN
+	out	(HC_CFG_PORT), a
 		
 	;call CPM init BIOS function
 	CALL    $E000	
@@ -28,4 +28,7 @@ Start:
 	
 	;Jump to CPM BDOS init
 	jp	$D300	
+	
+	include "hccfg.asm"
 End:
+	
